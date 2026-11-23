@@ -198,7 +198,7 @@ table.sum td:last-child{text-align:right;font-weight:700;white-space:nowrap}
 
 <script>
 /* ============ instellingen voor de docent ============ */
-const GRENS_MC = 6;      // vanaf zoveel goede meerkeuzevragen (van 9) → Route Donau (uitdagend); daaronder Route Rijn (met ondersteuning)
+const GRENS_D1 = 9;      // vanaf zoveel punten in deel 1 (9 meerkeuze + 3 examenvraag = 12) → Route Donau (uitdagend); daaronder Route Rijn (met ondersteuning)
 const MIN1 = 8, MIN2 = 12; // minuten voor deel 1 (diagnose + examenvraag) en deel 2 (inleving)
 const MAX_TOTAAL = 24;   // 9 meerkeuze + 3 examenvraag + 12 inleving
 const KEY = "inleving-restauratie-v1";
@@ -326,10 +326,10 @@ const EV = [
   B:{dil:{wie:"Benjamin Constant",
      q:"Constant schreef in het voorjaar van 1815, tijdens de Honderd Dagen, een liberale grondwet voor de teruggekeerde Napoleon, die hij kort daarvoor nog een tiran had genoemd. Welke verklaring past het best bij zijn liberale denken?",
      opts:["Voor hem telde niet wie er regeerde, maar of de macht van die heerser door een grondwet en een parlement werd begrensd.",
-      "Hij koos voor Napoleon omdat die de Franse natie groot had gemaakt, en nationale eer woog voor hem zwaarder dan vrijheid.",
-      "Hij vond dat een sterke leider nodig was om de orde te herstellen, en zag de grondwet vooral als middel tegen onrust.",
-      "Hij steunde Napoleon omdat die algemeen kiesrecht wilde invoeren, en dat was voor liberalen het allerbelangrijkste doel."],
-     expl:"Voor liberalen was de vorm van de staat (koning of keizer) minder belangrijk dan de grenzen aan de macht: grondwet, parlement, persvrijheid. Constant werkte mee toen Napoleon die grenzen beloofde. Algemeen kiesrecht wilde hij juist niet: hij was voor census. ‘Nationale eer’ past bij een nationalist, ‘orde boven alles’ bij een conservatief."},
+      "Hij vond dat de macht bij het volk hoorde te liggen, en het Franse volk had Napoleon bij zijn terugkeer met gejuich onthaald.",
+      "Hij wilde de Code Napoléon redden, omdat die het bezit van de burgerij beschermde en de Bourbons de wetboeken wilden afschaffen.",
+      "Hij zag Napoleon als erfgenaam van 1789, en dacht dat de idealen van de Revolutie alleen onder hem veilig waren voor de Bourbons."],
+     expl:"Voor liberalen was de vorm van de staat (koning of keizer) minder belangrijk dan de grenzen aan de macht: grondwet, parlement, persvrijheid. Constant had kort daarvoor met precies die argumenten de Bourbons gesteund; toen Napoleon dezelfde grenzen beloofde, werkte hij met hem mee. Het ging hem dus niet om de persoon. ‘Het volk heeft hem gekozen’ is geen liberaal argument: Constant waarschuwde juist dat óók de macht van het volk begrensd moet worden. En de Code Napoléon was niet in gevaar: Lodewijk XVIII had de Franse wetboeken laten staan."},
    write:{p:"arndt",opdracht:"Schrijf in 2–3 zinnen hoe Ernst Moritz Arndt reageert op de uitkomst van het Congres van Wenen. Geef zijn standpunt én een argument dat bij zijn stroming hoort.",
      model:"Arndt is teleurgesteld: de Duitsers hebben samen Napoleon verslagen, maar krijgen geen eigen staat. Ze blijven verdeeld over 39 staten in een losse Duitse Bond onder Oostenrijkse leiding. Voor hem vormen mensen met dezelfde taal, cultuur en geschiedenis één volk, en een volk hoort één vaderland te hebben.",
      crit:["Hij is teleurgesteld of boos dat de Duitsers geen eenheidsstaat krijgen maar verdeeld blijven (Duitse Bond, losse staten, Oostenrijkse leiding).","Hij onderbouwt dat nationalistisch: een volk is verbonden door taal, cultuur en verleden en hoort daarom één staat te vormen."]}}},
@@ -350,11 +350,11 @@ const EV = [
    hint:"Wie beroept zich op de afspraken van 1815, wie op rechten in een grondwet, en wie op het verleden van een volk?"},
   B:{dil:{wie:"de katholieken in het Zuiden",
      q:"Aan de Belgische Opstand deden niet alleen liberalen mee, maar ook conservatieve katholieken. Zij sloten met de liberalen een verbond (het unionisme). Waarom kozen deze katholieken voor een opstand, terwijl conservatieven revolutie normaal afwijzen?",
-     opts:["Ze zagen in Willem I een protestantse vorst die zich met katholiek onderwijs bemoeide, en een eigen staat beschermde hun kerk beter.",
-      "Ze wilden net als de liberalen het censuskiesrecht afschaffen, zodat ook katholieke boeren en arbeiders konden gaan stemmen.",
-      "Ze vonden dat de Franse taal bedreigd werd, en wilden daarom aansluiting bij het katholieke Frankrijk van koning Karel X.",
-      "Ze wilden de restauratie van 1815 voltooien door de oude Oostenrijkse Nederlanden onder de Habsburgers te herstellen."],
-     expl:"Katholieke conservatieven wantrouwden de protestantse Willem I, die zich bemoeide met de opleiding van priesters en het katholieke onderwijs (Collegium Philosophicum, 1825). Liberalen wilden persvrijheid, katholieken vrijheid van onderwijs en godsdienst: in een eigen staat met een vrije grondwet kregen beide groepen wat ze wilden. Karel X was in juli 1830 zelf al afgezet, en census wilden ook de Belgische liberalen houden."},
+     opts:["Ze zagen in Willem I een protestantse vorst die zich met het katholieke onderwijs bemoeide; een eigen staat beschermde hun kerk beter.",
+      "Ze waren door de liberalen overtuigd dat het individu vrij moest zijn van de staat, en eisten daarom ook persvrijheid voor iedereen.",
+      "Ze voelden zich eerst Belg en pas daarna katholiek, en voor hen woog de eigen natie zwaarder dan trouw aan een wettige vorst.",
+      "Ze wilden terug naar de tijd vóór 1795, toen het Zuiden onder de katholieke Habsburgers viel, en zagen dat als de echte restauratie."],
+     expl:"Katholieke conservatieven wantrouwden de protestantse Willem I, die zich bemoeide met de opleiding van priesters en het katholieke onderwijs (Collegium Philosophicum, 1825). Ze werden daardoor geen liberalen: zij wilden vrijheid van onderwijs en godsdienst voor hún kerk, de liberalen persvrijheid. Het unionisme was een verbond uit eigenbelang. Een sterk Belgisch nationaal gevoel moest nog grotendeels ontstaan (denk aan de oproep aan kunstenaars ná 1830), en terug naar Oostenrijk wilde vrijwel niemand: de grootmachten hadden het Zuiden in Wenen juist zelf bij het VKN gevoegd."},
    write:{p:"willem1",opdracht:"Schrijf in 2–3 zinnen hoe koning Willem I reageert op de opstand. Geef zijn standpunt én een argument dat bij zijn stroming hoort.",
      model:"Willem I wijst de opstand af: zijn gezag is wettig, en het VKN is door de grootmachten in Wenen bedoeld als buffer tegen Frankrijk. Toegeven aan een opstand zou revolutie belonen. Daarom stuurt hij in 1831 zijn leger (Tiendaagse Veldtocht) en weigert hij België tot 1839 te erkennen.",
      crit:["Hij wijst de opstand af als onwettig en beroept zich op zijn gezag en/of op de regeling van Wenen (buffer, machtsevenwicht).","Hij wil de orde herstellen met geweld of door niet toe te geven (Tiendaagse Veldtocht, erkenning pas in 1839), omdat toegeven revolutie zou belonen."]}}},
@@ -364,25 +364,25 @@ const EV = [
   personas:[
    {id:"thorbecke",naam:"Johan Rudolf Thorbecke",ini:"JT",jaren:"1798–1872",s:"liberaal",bio:"Hoogleraar staatsrecht in Leiden. Leidde de commissie die de grondwet van 1848 schreef."},
    {id:"willem2",naam:"Koning Willem II",ini:"W II",jaren:"1792–1849",s:"conservatief",bio:"Koning der Nederlanden sinds 1840. Vocht als kroonprins bij Waterloo en hield lang vast aan zijn koninklijke macht."},
-   {id:"mazzini",naam:"Giuseppe Mazzini",ini:"GM",jaren:"1805–1872",s:"nationalist",bio:"Italiaanse revolutionair en oprichter van de beweging Jong-Italië. Droomde van één Italiaanse republiek."}],
+   {id:"mazzini",naam:"Giuseppe Mazzini",ini:"GM",jaren:"1805–1872",s:"nationalist",bio:"Italiaanse revolutionair en oprichter van de beweging Jong-Italië. Italië was nog verdeeld in losse staten; hij droomde van één Italiaanse republiek, gesticht door het volk zelf."}],
   A:{reacties:[
     {id:"r1",p:"thorbecke",t:"Niet de koning maar de ministers moeten verantwoording afleggen, en wel aan een rechtstreeks gekozen Kamer. Kiezen mogen zij die belasting betalen. Zo regelen we de vrijheid via de grondwet, zonder bloed op straat.",
      u:"Liberaal: ministeriële verantwoordelijkheid en een gekozen parlement, maar wél censuskiesrecht: macht voor de bezittende burgerij, niet voor iedereen."},
     {id:"r2",p:"willem2",t:"Als ik nu niet toegeef, gaat het hier zoals in Parijs en ben ik straks misschien mijn troon kwijt. Dan lever ik liever een deel van mijn macht in, zodat de kroon van Oranje behouden blijft.",
      u:"Een conservatief motief! Willem II deed iets liberaals (de grondwet herzien), maar om de monarchie te redden. Kijk bij inleving altijd naar het motief, niet alleen naar de daad."},
-    {id:"r3",p:"mazzini",t:"Italië is verdeeld in koninkrijkjes en hertogdommen, en Oostenrijk heerst over Lombardije en Venetië. Dit is het moment: het Italiaanse volk moet opstaan en zelf één vrij vaderland stichten.",
-     u:"Nationalist: eenwording van het volk en weg met de vreemde (Oostenrijkse) overheersing. Mazzini was ook democraat: het volk moest het zélf doen, niet een koning."}],
+    {id:"r3",p:"mazzini",t:"Een vrijheid die een koning uit angst schenkt, kan hij ook weer terugnemen. En stemmen mogen alleen de rijken? Een volk moet zichzelf besturen, in een eigen vaderland: dat gun ik de Nederlanders, en straks ook mijn Italianen.",
+     u:"Nationalist én democraat: elk volk hoort een eigen staat te hebben, en dat volk moet zelf de macht hebben. Daarom is Mazzini niet tevreden met een grondwet die van de koning komt en alleen bezitters laat stemmen."}],
    hint:"Let op Willem II: hij doet iets liberaals, maar waaróm? Kijk naar zijn motief, niet naar de uitkomst."},
   B:{dil:{wie:"Koning Willem II",
      q:"Willem II zei in 1848: ‘Ik ben in één nacht van zeer conservatief zeer liberaal geworden.’ Waarom is het toch te simpel om hem vanaf dat moment een liberaal te noemen?",
-     opts:["Hij gaf macht af om zijn troon en zijn dynastie te redden, en handelde dus vanuit een conservatief motief: behoud van het koningshuis.",
-      "Hij steunde de grondwet pas toen Thorbecke het algemeen kiesrecht eruit had gehaald, terwijl de liberalen dat juist wilden invoeren.",
-      "Hij was al sinds 1830 een overtuigd liberaal, maar had dat tegenover zijn vader Willem I nooit hardop durven uitspreken.",
-      "Hij wilde Nederland moderniseren naar Belgisch voorbeeld, omdat België na 1830 economisch veel sterker was geworden."],
-     expl:"Willem II zag elders koningen hun troon verliezen en wilde de monarchie redden door op tijd toe te geven: een conservatief doel met liberale middelen. Algemeen kiesrecht stond nooit in het voorstel, en de liberalen wilden dat ook niet: Thorbecke hield vast aan census."},
-   write:{p:"mazzini",opdracht:"Schrijf in 2–3 zinnen hoe Giuseppe Mazzini reageert op de revoluties van 1848. Laat zien dat hij nationalist én democraat is.",
-     model:"Mazzini ziet 1848 als de kans waarop hij heeft gewacht: Italië is verdeeld en Oostenrijk heerst over Lombardije en Venetië. Het Italiaanse volk moet nu in opstand komen en één natiestaat vormen. Die eenheid moet van onderop komen, van het volk zelf, als republiek, en niet als geschenk van een vorst.",
-     crit:["Hij ziet 1848 als kans om de verdeeldheid en de Oostenrijkse overheersing te beëindigen en één Italiaanse natiestaat te stichten.","Hij wil dat het volk zelf die staat sticht (volkssoevereiniteit, republiek), niet een vorst: nationalisme en democratie horen voor hem samen."]}}},
+     opts:["Hij gaf macht af om zijn troon te redden: een liberale daad met een conservatief motief, namelijk behoud van het koningshuis.",
+      "Hij gaf pas toe na een gewapende opstand in Den Haag, en draaide de nieuwe grondwet na het revolutiejaar grotendeels weer terug.",
+      "Hij aanvaardde ministeriële verantwoordelijkheid, maar hield vast aan census, terwijl echte liberalen algemeen kiesrecht eisten.",
+      "Hij wilde voorkomen dat Nederland net als in 1830 uiteenviel, en zag de grondwet als middel om de nationale eenheid te bewaren."],
+     expl:"Willem II zag elders koningen hun troon verliezen en wilde de monarchie redden door op tijd toe te geven: een conservatief doel met liberale middelen. In Den Haag was geen gewapende opstand, en de grondwet van 1848 bleef gewoon gelden (het is nog steeds de basis van onze grondwet). Census was geen verschil met de liberalen: Thorbecke wilde het zelf. En een nieuwe afscheiding dreigde in 1848 niet; het ging Willem II om zijn eigen kroon."},
+   write:{p:"mazzini",opdracht:"Schrijf in 2–3 zinnen hoe Giuseppe Mazzini reageert op wat er in 1848 in Nederland gebeurt (Willem II geeft toe, de nieuwe grondwet van Thorbecke). Laat zien dat hij nationalist én democraat is.",
+     model:"Mazzini is niet onder de indruk: de nieuwe grondwet is een geschenk van een koning die zijn troon wil redden, en alleen wie genoeg belasting betaalt mag stemmen. Volgens hem moet het volk zelf de macht hebben, het liefst in een republiek. Wel benijdt hij de Nederlanders, want zij hebben al een eigen natiestaat; dat wil hij ook voor het verdeelde Italië.",
+     crit:["Hij is kritisch op de Nederlandse grondwet omdat die van de koning komt (van bovenaf) en/of alleen bezitters laat stemmen (census): het volk moet zelf de macht hebben (volkssoevereiniteit, republiek).","Hij kijkt vanuit de natie: Nederland is al een eigen natiestaat, Italië nog niet, en elk volk hoort een eigen staat te hebben."]}}},
  {id:"e4",jaar:"1871",kort:"Duitse eenwording",datum:"Versailles, 18 januari 1871",
   kop:"Duits Keizerrijk uitgeroepen in de Spiegelzaal",
   context:"Na drie oorlogen (tegen Denemarken in 1864, Oostenrijk in 1866 en Frankrijk in 1870–1871) laat de Pruisische minister-president Otto von Bismarck in de Spiegelzaal van Versailles de Pruisische koning Wilhelm I tot Duitse keizer uitroepen. De eenwording komt ‘van bovenaf’: door vorsten, diplomatie en het leger, niet door een gekozen parlement zoals in 1848 was geprobeerd. Frankrijk moet Elzas-Lotharingen afstaan. De Rijksdag wordt gekozen met algemeen mannenkiesrecht, maar de echte macht ligt bij de keizer en zijn kanselier: ministers zijn geen verantwoording schuldig aan het parlement.",
@@ -400,11 +400,11 @@ const EV = [
    hint:"Bennigsen en Treitschke zijn allebei blij met de eenheid. Het verschil: wil de spreker vooral méér macht voor het parlement, of vooral een grotere natie?"},
   B:{dil:{wie:"Otto von Bismarck",
      q:"Bismarck was een overtuigd conservatief. Toch maakte hij gebruik van het nationalisme en voerde hij voor de Rijksdag zelfs algemeen mannenkiesrecht in. Hoe verklaar je dat?",
-     opts:["Hij gebruikte nationalisme en kiesrecht als middelen om de Pruisische kroon te versterken en de liberale burgerij buitenspel te zetten.",
-      "Hij was na 1848 tot het inzicht gekomen dat alleen een democratisch gekozen parlement een eenheidsstaat stabiel kon houden.",
-      "Hij gaf toe aan druk van de Nationaal-Liberalen, die algemeen kiesrecht al sinds 1848 als hun allerbelangrijkste eis zagen.",
-      "Hij volgde het voorbeeld van Napoleon III, omdat hij Frankrijk vóór de oorlog de wind uit de zeilen wilde nemen."],
-     expl:"Bismarck was geen democraat. Hij rekende erop dat veel boeren en gewone kiezers koningsgezind zouden stemmen, waardoor de liberale burgerij werd verzwakt. Bovendien had de Rijksdag weinig macht: ministers waren alleen verantwoording schuldig aan de keizer. Nationalisme en kiesrecht waren voor hem middelen, geen doelen."},
+     opts:["Hij gebruikte nationalisme en kiesrecht als middelen om de Pruisische kroon te versterken en de liberale burgerij te verzwakken.",
+      "Hij begreep dat eenheid alleen standhield als het volk erachter stond, en maakte de ministers daarom verantwoordelijk aan de Rijksdag.",
+      "Hij beloonde de Nationaal-Liberalen voor hun steun in de oorlogen door hun oude wens van algemeen kiesrecht in te willigen.",
+      "Hij was in zijn hart een Duitse nationalist, en vond de eenheid van het Duitse volk belangrijker dan de macht van Pruisen en de adel."],
+     expl:"Bismarck was geen democraat en ook geen romantische nationalist, maar een Pruisische jonker. Hij rekende erop dat veel boeren en gewone kiezers koningsgezind zouden stemmen, waardoor de liberale burgerij werd verzwakt. De Rijksdag had weinig macht: ministers waren alleen verantwoording schuldig aan de keizer. En algemeen kiesrecht was geen liberale wens: klassieke liberalen wilden census. Nationalisme en kiesrecht waren voor Bismarck middelen, geen doelen."},
    write:{p:"bennigsen",opdracht:"Bennigsen is liberaal én nationalist. Schrijf in 2–3 zinnen zijn reactie op 1871: waar is hij blij mee, en waarover is hij ontevreden?",
      model:"Bennigsen is blij: de Duitse natie is eindelijk één staat, en de burgerij profiteert van één grote markt en gelijke wetten. Maar de eenheid kwam van bovenaf: de keizer en Bismarck houden de macht, en de ministers hoeven geen verantwoording af te leggen aan de Rijksdag. Als liberaal wil hij dat het parlement meer macht krijgt.",
      crit:["Tevreden: Duitsland is één natiestaat (nationalistisch doel) en/of de burgerij profiteert van één markt en gelijke wetten (liberaal belang).","Ontevreden: de eenwording kwam van bovenaf; keizer en kanselier hebben de macht en het parlement heeft te weinig invloed (geen ministeriële verantwoordelijkheid)."]}}}
@@ -540,7 +540,7 @@ function rStart(){
    <p>Europa na Napoleon: vorsten willen de oude orde terug, liberalen willen vrijheid, nationalisten willen een eigen staat voor hun volk. In deze opdracht kruip je in het hoofd van echte mensen uit die tijd.</p>
    <div class="steps">
      <div class="step"><b>Deel 1 · 8 minuten</b>9 meerkeuzevragen over dia 5, 6 en 7 (uit je hoofd) en een examenvraag over een schilderij. Max. 12 punten.</div>
-     <div class="step"><b>Je route</b>Op basis van je meerkeuzevragen krijg je een route die bij jou past. Beide routes zijn evenveel punten waard.</div>
+     <div class="step"><b>Je route</b>Op basis van je punten in deel 1 (meerkeuze én examenvraag) krijg je een route die bij jou past. Beide routes zijn evenveel punten waard.</div>
      <div class="step"><b>Deel 2 · 12 minuten</b>Vier gebeurtenissen (1815, 1830, 1848, 1871). Hoe reageerden een liberaal, een conservatief en een nationalist? Max. 12 punten.</div>
    </div>
    <div class="row2">
@@ -640,8 +640,7 @@ function examSubmit(){
 
 /* ---- route ---- */
 function assignRoute(){
-  const sc=mcScore();
-  S.route=sc>=GRENS_MC?"B":"A";
+  S.route=d1Score()>=GRENS_D1?"B":"A";
   S.t1end=Date.now();S.t2=Date.now();
   EV.forEach(e=>S.ev[e.id].mode=S.route);
   if(S.route==="A"){
@@ -655,6 +654,7 @@ function assignRoute(){
   S.si=0;S.phase="p2";render();window.scrollTo(0,0);
   toast("Deel 1 is klaar. Deel 2 begint nu: je hebt 12 minuten.");
 }
+function d1Score(){return mcScore()+S.exam.checks.filter(Boolean).length;}
 const ROUTE={A:{naam:"Route Rijn",kort:"Rijn"},B:{naam:"Route Donau",kort:"Donau"}};
 
 function rP2(){
@@ -684,7 +684,7 @@ function timeline(cur){
   return `<div class="tl">${EV.map(e=>`<div class="tlp ${e.id===cur?"cur":""} ${evDone(e)?"done":""}"><span class="d"></span><span class="yr">${e.jaar}</span><span class="tk">${e.kort}</span></div>`).join("")}</div>`;
 }
 function rIntro(){
-  const r=ROUTE[S.route],sc=mcScore();
+  const r=ROUTE[S.route],sc=d1Score();
   const uitleg=S.route==="A"
    ?`<p>Bij elke gebeurtenis lees je eerst een krantenbericht. Daarna <b>sorteer je drie reacties</b>: welke reactie hoort bij welke persoon? Je kunt altijd de <b>samenvattingskaart</b> openen (gratis) en per gebeurtenis een <b>hintkaart</b> (kost 1 punt).</p>
      <p>Tussendoor komt een paar keer een meerkeuzevraag terug die je eerder fout had. Die levert geen punten op, maar helpt je de stof vast te zetten. Aan het eind kun je een <b>bonusuitdaging</b> proberen.</p>`
@@ -692,7 +692,7 @@ function rIntro(){
      <p>Wil je bij een gebeurtenis liever met sorteerkaarten en een samenvattingskaart werken? Dan kun je per gebeurtenis wisselen, zolang je er nog niet aan begonnen bent.</p>`;
   return `<div class="card"><div class="routehead"><div class="seal">${r.naam.replace(" ","<br>")}</div>
     <div style="flex:1;min-width:240px"><div class="eyebrow">Deel 2 · Inleving · 12 minuten</div><h2>Jij volgt ${r.naam}</h2>
-    <p class="muted" style="margin:0">Je had ${sc} van de 9 meerkeuzevragen goed; daarom past deze route het best bij jou. Beide routes zijn evenveel punten waard: 3 per gebeurtenis, samen 12.</p></div></div>
+    <p class="muted" style="margin:0">Je haalde ${sc} van de 12 punten in deel 1 (meerkeuze en examenvraag samen); daarom past deze route het best bij jou. Beide routes zijn evenveel punten waard: 3 per gebeurtenis, samen 12.</p></div></div>
     <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
     ${timeline(null)}
     ${uitleg}
