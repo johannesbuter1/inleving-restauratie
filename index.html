@@ -198,10 +198,11 @@ table.sum td:last-child{text-align:right;font-weight:700;white-space:nowrap}
 
 <script>
 /* ============ instellingen voor de docent ============ */
-const GRENS_D1 = 9;      // vanaf zoveel punten in deel 1 (9 meerkeuze + 3 examenvraag = 12) → Route Donau (uitdagend); daaronder Route Rijn (met ondersteuning)
-const MIN1 = 8, MIN2 = 12; // minuten voor deel 1 (diagnose + examenvraag) en deel 2 (inleving)
-const MAX_TOTAAL = 24;   // 9 meerkeuze + 3 examenvraag + 12 inleving
-const KEY = "inleving-restauratie-v1";
+const GRENS_D1 = 7;      // vanaf zoveel punten in deel 1 (10 meerkeuzevragen) → Route Donau (uitdagend); daaronder Route Rijn (met ondersteuning)
+const MIN1 = 6, MIN2 = 12; // minuten voor deel 1 (meerkeuze) en deel 2 (inleving)
+const N_MC = 10;         // aantal meerkeuzevragen in deel 1
+const MAX_TOTAAL = 22;   // 10 meerkeuze + 12 inleving
+const KEY = "inleving-restauratie-v2";
 
 /* ============ meerkeuzevragen (eerste optie = goed; volgorde wordt per leerling gehusseld) ============ */
 const MC = [
@@ -288,14 +289,17 @@ const MC = [
    {t:"Napoleon III liet de glorie van zijn oom herdenken om zijn eigen gezag in Frankrijk te vergroten."},
    {t:"De Britse regering versterkte het nationale gevoel met monumenten voor Nelson en Wellington."}],
   expl:"Oostenrijk was een veelvolkerenstaat: Hongaren, Italianen, Tsjechen en anderen wilden zelfbestuur of een eigen staat. Dat bedreigde het rijk van Metternich direct. Het VKN viel in 1830 uiteen: de eerste grote breuk in de regeling van Wenen. De andere drie voorbeelden laten zien hoe een overheid nationalisme juist inzette om haar staat te versterken.",
-  hint:"Bedreigen betekent: een staat valt uiteen of verliest gebied doordat een volk een eigen staat wil."}
-];
-
-/* ============ examenvraag (dia 8) ============ */
-const EXAM_CRIT = [
- "De oproep past bij de Romantiek.",
- "De Braekeleer wil de boodschap overbrengen dat de Belgen (moeten blijven) vechten voor hun onafhankelijkheid / voor hun vaderland, of: hij wil het nationalisme onder de Belgen bevorderen,",
- "waarmee de Belgische overheid de (strijd om de) Belgische afscheiding na 1830 wil steunen."
+  hint:"Bedreigen betekent: een staat valt uiteen of verliest gebied doordat een volk een eigen staat wil."},
+ {id:"d8",dia:"Dia 8 · Examenvraag over een bron",type:"one",img:"img/spaanse-furie.png",
+  bron:"<b>Bron 8.</b> De Belgische schilder Ferdinand De Braekeleer maakt in 1837 het schilderij <i>De Spaanse Furie in Antwerpen</i>. Het verbeeldt de plundering van Antwerpen in 1576: links de Spaanse troepen, rechts de Antwerpse burgers onder leiding van Gozewijn van Varick. <i>Klik om te vergroten.</i>",
+  q:"De Belgische regering riep in de jaren 1830 kunstenaars op om schilderijen te maken over het Zuid-Nederlandse verleden. Welke uitleg van die oproep en van dit schilderij klopt?",
+  opts:[
+   {t:"Romantiek: Antwerpenaren die zich verzetten tegen vreemde overheersers geven de Belgen, die zich in 1830 hadden afgescheiden, een eigen heldhaftig verleden.",ok:true},
+   {t:"Classicisme: een heldhaftig voorbeeld uit de oudheid en het verleden moest de Belgen na de opstand van 1830 trouw maken aan hun nieuwe koning Leopold I."},
+   {t:"Romantiek: het gezamenlijke verzet van Noord en Zuid tegen Spanje moest na de breuk van 1830 de band met het Koninkrijk der Nederlanden weer herstellen."},
+   {t:"Realisme: het eerlijk getoonde lijden van gewone burgers moest de Belgische regering na de opstand van 1830 helpen sociale hervormingen te rechtvaardigen."}],
+  expl:"Correctiemodel: de oproep past bij de <b>Romantiek</b> (aandacht voor het eigen, nationale verleden). De Braekeleer laat Zuid-Nederlanders zien die vechten tegen een vreemde overheerser: zo moesten de Belgen (blijven) strijden voor hun vaderland. Dat steunt de bedoeling van de Belgische overheid: na de <b>afscheiding van 1830</b> nationaal gevoel kweken voor de nieuwe staat. Herstel van de band met het Noorden was juist níet de bedoeling; het classicisme kijkt naar de oudheid, en het realisme komt pas rond 1850 op.",
+  hint:"Welke kunststroming zocht inspiratie in het eigen nationale verleden? En wat wilde de nieuwe Belgische staat na 1830 bij zijn inwoners bereiken?"}
 ];
 
 /* ============ stromingen ============ */
@@ -460,7 +464,7 @@ function fresh(){
   const ev={};EV.forEach(e=>{ev[e.id]={mode:null,order:shuffle(e.A.reacties.map(r=>r.id)),place:{},checked:false,hint:false,pts:0,
     dOrder:shuffle([0,1,2,3]),dil:null,dilChk:false,text:"",sub:false,checks:[false,false],conf:false};});
   return {name:"",klas:"",phase:"start",t1:null,t1end:null,t2:null,t2end:null,mcI:0,mcAns:{},mcDone:false,shuf,
-    exam:{text:"",sub:false,checks:[false,false,false],conf:false},route:null,seq:[],si:0,ev,retry:{},
+    route:null,seq:[],si:0,ev,retry:{},
     bonus:{ans:null,chk:false,skip:false,order:shuffle([0,1,2,3])},brief:{open:false,ans:{}},toast1:false,toast2:false};
 }
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.shuf){s.brief=s.brief||{open:false,ans:{}};return s;}return null;}catch(e){return null;}}
@@ -481,8 +485,7 @@ function evDone(e){const st=S.ev[e.id];if(!st.mode)return false;return st.mode==
 function evPts(e){const st=S.ev[e.id];if(st.mode==="A")return st.checked?st.pts:0;return (st.dilChk&&dilOk(st)?1:0)+(st.conf?st.checks.filter(Boolean).length:0);}
 function score(){
   let e=0,p=0;
-  if(S.mcDone){e+=mcScore();p+=9;}
-  if(S.exam.conf){e+=S.exam.checks.filter(Boolean).length;p+=3;}
+  if(S.mcDone){e+=mcScore();p+=N_MC;}
   EV.forEach(ev=>{const st=S.ev[ev.id];if(!st.mode)return;
     if(st.mode==="A"){if(st.checked){e+=st.pts;p+=3;}}
     else{if(st.dilChk){p+=1;if(dilOk(st))e+=1;} if(st.conf){p+=2;e+=st.checks.filter(Boolean).length;}}});
@@ -502,7 +505,7 @@ function tick(){
   if(S.t2){rem=MIN2*60-Math.floor(((S.t2end||Date.now())-S.t2)/1000);label="Deel 2";
     if(!S.t2end&&rem<=0&&!S.toast2){S.toast2=true;save();toast("De 12 minuten voor deel 2 zijn om. Rond rustig af: de tijd loopt door en wordt genoteerd.");}}
   else{rem=MIN1*60-Math.floor(((S.t1end||Date.now())-S.t1)/1000);label="Deel 1";
-    if(!S.t1end&&rem<=0&&!S.toast1){S.toast1=true;save();toast("De 8 minuten voor deel 1 zijn om. Rond af en ga door: de tijd loopt door.");}}
+    if(!S.t1end&&rem<=0&&!S.toast1){S.toast1=true;save();toast("De 6 minuten voor deel 1 zijn om. Rond af en ga door: de tijd loopt door.");}}
   el.textContent=`${label} · ${fmt(rem)}`;el.classList.toggle("over",rem<0);
 }
 setInterval(tick,1000);
@@ -526,7 +529,6 @@ function render(){
   if(S.phase==="start")h=rStart();
   else if(S.phase==="mc")h=rMC();
   else if(S.phase==="review")h=rReview();
-  else if(S.phase==="exam")h=rExam();
   else if(S.phase==="p2")h=rP2();
   app.innerHTML=h;updScore();tick();save();
 }
@@ -535,12 +537,12 @@ function go(phase){S.phase=phase;render();window.scrollTo(0,0);}
 /* ---- start ---- */
 function rStart(){
   return `<div class="card">
-   <div class="eyebrow">Individuele opdracht · 20 minuten</div>
+   <div class="eyebrow">Individuele opdracht · 18 minuten</div>
    <h1>Van Wenen tot Versailles</h1>
    <p>Europa na Napoleon: vorsten willen de oude orde terug, liberalen willen vrijheid, nationalisten willen een eigen staat voor hun volk. In deze opdracht kruip je in het hoofd van echte mensen uit die tijd.</p>
    <div class="steps">
-     <div class="step"><b>Deel 1 · 8 minuten</b>9 meerkeuzevragen over dia 5, 6 en 7 (uit je hoofd) en een examenvraag over een schilderij. Max. 12 punten.</div>
-     <div class="step"><b>Je route</b>Op basis van je punten in deel 1 (meerkeuze én examenvraag) krijg je een route die bij jou past. Beide routes zijn evenveel punten waard.</div>
+     <div class="step"><b>Deel 1 · 6 minuten</b>10 meerkeuzevragen: 9 over dia 5, 6 en 7 (uit je hoofd) en 1 examenvraag over een schilderij. Max. 10 punten.</div>
+     <div class="step"><b>Je route</b>Op basis van je punten in deel 1 krijg je een route die bij jou past. Beide routes zijn evenveel punten waard.</div>
      <div class="step"><b>Deel 2 · 12 minuten</b>Vier gebeurtenissen (1815, 1830, 1848, 1871). Hoe reageerden een liberaal, een conservatief en een nationalist? Max. 12 punten.</div>
    </div>
    <div class="row2">
@@ -563,17 +565,20 @@ function rMC(){
   const opts=S.shuf[q.id].map(oi=>`<label class="opt ${ans.includes(oi)?"on":""}"><input type="${two?"checkbox":"radio"}" name="mc" ${ans.includes(oi)?"checked":""} onchange="mcPick(${oi})"><span>${q.opts[oi].t}</span></label>`).join("");
   const last=S.mcI===MC.length-1;
   return `<div class="card">
-   <div class="eyebrow">Deel 1 · Meerkeuze · vraag ${S.mcI+1} van 9</div>
+   <div class="eyebrow">Deel 1 · Meerkeuze · vraag ${S.mcI+1} van ${N_MC}</div>
    <div class="dots">${dots}</div>
    <div class="muted small">${q.dia}${two?'<span class="tag2">Kies er precies twee · 1 punt als beide goed zijn</span>':""}</div>
-   <p class="q">${q.q}</p>
-   ${opts}
+   ${withBron(q,`<p class="q">${q.q}</p>${opts}`)}
    <div class="actions">
      <button class="btn ghost" onclick="S.mcI--;render()" ${S.mcI===0?"disabled":""}>← Vorige</button>
      ${last?`<button class="btn right" onclick="mcSubmit()">Lever meerkeuze in</button>`:`<button class="btn right" onclick="S.mcI++;render()">Volgende →</button>`}
    </div>
    <p class="muted small" style="margin-bottom:0">Je ziet pas na het inleveren welke antwoorden goed zijn, mét uitleg. Tot dan kun je terug om iets te veranderen.</p>
   </div>`;
+}
+function withBron(q,inner){
+  if(!q.img)return inner;
+  return `<div class="bron"><figure style="margin:0"><img src="${q.img}" alt="Schilderij De Spaanse Furie in Antwerpen" onclick="zoomImg()"><figcaption>${q.bron}</figcaption></figure><div>${inner}</div></div>`;
 }
 function mcPick(oi){
   const q=MC[S.mcI];let a=(S.mcAns[q.id]||[]).slice();
@@ -596,46 +601,11 @@ function optLine(q,oi,ans){
 function rReview(){
   const sc=mcScore();
   const list=MC.map((q,i)=>{const ans=S.mcAns[q.id]||[],ok=mcOk(q,ans);
-    return `<div class="rv"><div class="muted small">${q.dia}</div><p class="q" style="font-size:16.5px"><span class="mark ${ok?"ok":"bad"}">${ok?"✓":"✗"}</span>${i+1}. ${q.q}</p>
-      ${S.shuf[q.id].map(oi=>optLine(q,oi,ans)).join("")}<div class="expl">${q.expl}</div></div>`;}).join("");
-  return `<div class="card"><div class="eyebrow">Deel 1 · Nakijken</div><h2>Je hebt ${sc} van de 9 meerkeuzevragen goed</h2>
-    <p class="muted">Lees bij elke foute vraag de uitleg: die heb je straks nodig. Daarna volgt de examenvraag.</p>${list}
-    <div class="actions"><button class="btn right" onclick="go('exam')">Naar de examenvraag →</button></div></div>`;
-}
-
-/* ---- examenvraag ---- */
-function rExam(){
-  const x=S.exam;
-  let after="";
-  if(x.sub){
-    after=`<div class="task"><h3>Kijk je eigen antwoord na</h3>
-     <p class="small">Jouw antwoord:</p><div class="own">${esc(x.text)}</div>
-     <p class="small" style="margin-top:12px">Vink alleen aan wat <b>echt</b> in je antwoord staat (1 punt per onderdeel). Ongeveer goed is goed; ‘bedoelde ik eigenlijk’ telt niet.</p>
-     ${EXAM_CRIT.map((c,i)=>`<label class="crit ${x.checks[i]?"on":""}"><input type="checkbox" ${x.checks[i]?"checked":""} ${x.conf?"disabled":""} onchange="S.exam.checks[${i}]=this.checked;render()"><span>${c}</span></label>`).join("")}
-     ${x.conf?`<p><b>${x.checks.filter(Boolean).length} van 3 punten</b> voor de examenvraag.</p>
-       <div class="actions"><button class="btn right" onclick="assignRoute()">Bekijk je route voor deel 2 →</button></div>`
-      :`<div class="actions"><button class="btn right" onclick="if(confirm('Score bevestigen? Daarna kun je de vinkjes niet meer veranderen.')){S.exam.conf=true;render();}">Bevestig mijn score</button></div>`}
-    </div>`;
-  }
-  return `<div class="card"><div class="eyebrow">Deel 1 · Examenvraag (dia 8) · 3 punten</div>
-   <div class="bron">
-     <figure style="margin:0"><img src="img/spaanse-furie.png" alt="Schilderij De Spaanse Furie in Antwerpen" onclick="zoomImg()">
-       <figcaption><b>Bron 8.</b> De Belgische schilder Ferdinand De Braekeleer maakt in 1837 het schilderij <i>De Spaanse Furie in Antwerpen</i>. Het verbeeldt de plundering van Antwerpen in 1576: links de Spaanse troepen, rechts de Antwerpse burgers onder leiding van Gozewijn van Varick. <i>Klik om te vergroten.</i></figcaption></figure>
-     <div>
-       <div class="vraag"><p style="margin-top:0">De Belgische regering roept kunstenaars op om schilderijen te maken die het Zuid-Nederlandse verleden tot onderwerp hebben.</p>
-       <p><b>Licht deze oproep toe door:</b></p><ul>
-        <li>zonder bron de negentiende-eeuwse kunststroming te noemen die bij deze oproep past, en</li>
-        <li>uit te leggen dat de boodschap die De Braekeleer met dit schilderij wil weergeven past bij de bedoeling van de Belgische overheid, waarbij je in je antwoord ingaat op een gebeurtenis uit 1830.</li></ul></div>
-       <label class="f" for="ex">Jouw antwoord</label>
-       <textarea id="ex" ${x.sub?"disabled":""} oninput="S.exam.text=this.value;save();$('#exc').textContent=this.value.trim().length+' tekens'">${esc(x.text)}</textarea>
-       <div class="count" id="exc">${x.text.trim().length} tekens</div>
-       ${x.sub?"":`<div class="actions"><button class="btn right" onclick="examSubmit()">Lever in en bekijk het correctiemodel</button></div>`}
-     </div>
-   </div></div>${after}`;
-}
-function examSubmit(){
-  if(S.exam.text.trim().length<60){toast("Je antwoord is nog erg kort. Een examenantwoord van 3 punten heeft meer nodig.");return;}
-  S.exam.sub=true;render();
+    return `<div class="rv"><div class="muted small">${q.dia}</div>${withBron(q,`<p class="q" style="font-size:16.5px"><span class="mark ${ok?"ok":"bad"}">${ok?"✓":"✗"}</span>${i+1}. ${q.q}</p>
+      ${S.shuf[q.id].map(oi=>optLine(q,oi,ans)).join("")}<div class="expl">${q.expl}</div>`)}</div>`;}).join("");
+  return `<div class="card"><div class="eyebrow">Deel 1 · Nakijken</div><h2>Je hebt ${sc} van de ${N_MC} meerkeuzevragen goed</h2>
+    <p class="muted">Lees bij elke foute vraag de uitleg: die heb je straks nodig. Daarna krijg je je route voor deel 2.</p>${list}
+    <div class="actions"><button class="btn right" onclick="assignRoute()">Bekijk je route voor deel 2 →</button></div></div>`;
 }
 
 /* ---- route ---- */
@@ -654,7 +624,7 @@ function assignRoute(){
   S.si=0;S.phase="p2";render();window.scrollTo(0,0);
   toast("Deel 1 is klaar. Deel 2 begint nu: je hebt 12 minuten.");
 }
-function d1Score(){return mcScore()+S.exam.checks.filter(Boolean).length;}
+function d1Score(){return mcScore();}
 const ROUTE={A:{naam:"Route Rijn",kort:"Rijn"},B:{naam:"Route Donau",kort:"Donau"}};
 
 function rP2(){
@@ -692,7 +662,7 @@ function rIntro(){
      <p>Wil je bij een gebeurtenis liever met sorteerkaarten en een samenvattingskaart werken? Dan kun je per gebeurtenis wisselen, zolang je er nog niet aan begonnen bent.</p>`;
   return `<div class="card"><div class="routehead"><div class="seal">${r.naam.replace(" ","<br>")}</div>
     <div style="flex:1;min-width:240px"><div class="eyebrow">Deel 2 · Inleving · 12 minuten</div><h2>Jij volgt ${r.naam}</h2>
-    <p class="muted" style="margin:0">Je haalde ${sc} van de 12 punten in deel 1 (meerkeuze en examenvraag samen); daarom past deze route het best bij jou. Beide routes zijn evenveel punten waard: 3 per gebeurtenis, samen 12.</p></div></div>
+    <p class="muted" style="margin:0">Je haalde ${sc} van de ${N_MC} punten in deel 1; daarom past deze route het best bij jou. Beide routes zijn evenveel punten waard: 3 per gebeurtenis, samen 12.</p></div></div>
     <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
     ${timeline(null)}
     ${uitleg}
@@ -798,9 +768,9 @@ function rRetry(id){
   const ok=mcOk(q,r.ans);
   return `<div class="card"><div class="eyebrow">Tussendoor · Herkansing (geen punten, wel oefening)</div>${timeline(null)}
    <p class="muted small">Deze vraag had je in deel 1 fout. Probeer het nog eens, nu mét hint. ${q.dia}${two?'<span class="tag2">Kies er precies twee</span>':""}</p>
-   <p class="q">${q.q}</p><div class="hintbox"><b>Hint:</b> ${q.hint}</div>${opts}
+   ${withBron(q,`<p class="q">${q.q}</p><div class="hintbox"><b>Hint:</b> ${q.hint}</div>${opts}
    ${r.chk?`<p><b>${ok?"✓ Nu goed!":"✗ Nog niet goed"}</b></p><div class="expl">${q.expl}</div>`
-     :`<div class="actions"><button class="btn" ${(two?r.ans.length===2:r.ans.length===1)?"":"disabled"} onclick="S.retry['${id}'].chk=true;render()">Controleer</button></div>`}
+     :`<div class="actions"><button class="btn" ${(two?r.ans.length===2:r.ans.length===1)?"":"disabled"} onclick="S.retry['${id}'].chk=true;render()">Controleer</button></div>`}`)}
    ${nextBtn()}</div>`;
 }
 function retryPick(id,oi){const q=mcById(id),r=S.retry[id];
@@ -823,15 +793,15 @@ function rBonus(){
 
 /* ---- einde ---- */
 function rang(t){
-  if(t>=21)return "Meester van het Europese Concert";
-  if(t>=16)return "Gezant op het Congres van Wenen";
-  if(t>=10)return "Correspondent in het revolutiejaar 1848";
+  if(t>=19)return "Meester van het Europese Concert";
+  if(t>=15)return "Gezant op het Congres van Wenen";
+  if(t>=9)return "Correspondent in het revolutiejaar 1848";
   return "Leerling-diplomaat in de wachtkamer van Wenen";
 }
 function dur(a,b){if(!a||!b)return "–";const s=Math.round((b-a)/1000);return `${Math.floor(s/60)} min ${s%60} s`;}
 function rEnd(){
   const s=score(),tot=s.e+s.b;
-  const rows=[["Meerkeuze (dia 5–7)",`${mcScore()} / 9`],["Examenvraag (dia 8)",`${S.exam.checks.filter(Boolean).length} / 3`]]
+  const rows=[["Meerkeuze (dia 5–8)",`${mcScore()} / ${N_MC}`]]
    .concat(EV.map(e=>[`${e.jaar} · ${e.kort} <span class="muted small">(${S.ev[e.id].mode==="A"?"sorteren":"dilemma + schrijven"})</span>`,`${evPts(e)} / 3`]));
   if(S.route==="A")rows.push(["Bonusuitdaging",S.bonus.chk?`+${s.b}`:"–"]);
   return `<div class="card"><div class="diploma">
@@ -853,11 +823,9 @@ function printDoc(){
   let h=`<h1>Diplomatiek dossier · ${rang(tot)}</h1>
    <p><b>${esc(S.name)}</b>${S.klas?` · ${esc(S.klas)}`:""} · ${d.toLocaleDateString("nl-NL")} · ${ROUTE[S.route].naam}<br>
    Score: <b>${s.e} van ${MAX_TOTAAL} punten</b>${s.b?` + ${s.b} bonus`:""} · tijd deel 1: ${dur(S.t1,S.t1end)} (${MIN1} min) · deel 2: ${dur(S.t2,S.t2end)} (${MIN2} min)</p>`;
-  h+=`<h2>Deel 1A · Meerkeuze: ${mcScore()} van 9</h2>`;
+  h+=`<h2>Deel 1 · Meerkeuze: ${mcScore()} van ${N_MC}</h2>`;
   MC.forEach((q,i)=>{const a=S.mcAns[q.id]||[];
     h+=`<div class="pq">${mark(mcOk(q,a))} <b>${i+1}. ${q.q}</b><br>Jouw antwoord: ${a.map(x=>q.opts[x].t).join(" | ")||"–"}${mcOk(q,a)?"":`<br>Goed antwoord: ${okIdx(q).map(x=>q.opts[x].t).join(" | ")}`}</div>`;});
-  h+=`<h2>Deel 1B · Examenvraag De Spaanse Furie: ${S.exam.checks.filter(Boolean).length} van 3</h2><div class="own">${esc(S.exam.text)}</div>
-   <ul>${EXAM_CRIT.map((c,i)=>`<li>${S.exam.checks[i]?"☑":"☐"} ${c}</li>`).join("")}</ul>`;
   h+=`<h2>Deel 2 · Inleving (${ROUTE[S.route].naam})</h2>`;
   EV.forEach(ev=>{const st=S.ev[ev.id];
     h+=`<div class="pq"><b>${ev.jaar} · ${ev.kort}: ${evPts(ev)} van 3</b> <i>(${st.mode==="A"?"sorteren":"dilemma + eigen reactie"})</i><br>`;
